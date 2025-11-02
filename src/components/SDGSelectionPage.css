@@ -1,0 +1,411 @@
+/* Modern SDG Selection Page Styles */
+.sdg-selection-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fffe 0%, #e8f5f0 50%, #f0f9f5 100%);
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background circles */
+.sdg-selection-container::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(44, 85, 48, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 8s ease-in-out infinite;
+}
+
+.sdg-selection-container::after {
+  content: '';
+  position: absolute;
+  bottom: -15%;
+  left: -5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+
+.sdg-selection-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header Section */
+.sdg-selection-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sdg-selection-header h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.sdg-selection-header p {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: #6b7280;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* SDG Buttons Grid */
+.sdg-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Individual SDG Button Card */
+.sdg-button {
+  position: relative;
+  padding: 2.5rem 2rem;
+  background: linear-gradient(145deg, #ffffff 0%, #fafbfb 100%);
+  border: 2px solid #e5e7eb;
+  border-radius: 1.5rem;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 
+              0 1px 3px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+/* Gradient overlay on hover */
+.sdg-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.sdg-button:hover::before {
+  opacity: 1;
+}
+
+/* Shine effect */
+.sdg-button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+  z-index: 1;
+}
+
+.sdg-button:hover::after {
+  left: 100%;
+}
+
+/* Button content */
+.sdg-button-content {
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+.sdg-button:hover .sdg-button-content {
+  color: white;
+}
+
+.sdg-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+  border-radius: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: white;
+  box-shadow: 0 8px 20px rgba(44, 85, 48, 0.3);
+  transition: all 0.4s ease;
+}
+
+.sdg-button:hover .sdg-icon {
+  background: white;
+  color: #2c5530;
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 12px 30px rgba(255, 255, 255, 0.5);
+}
+
+.sdg-number {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2c5530;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.75rem;
+  transition: color 0.3s ease;
+}
+
+.sdg-button:hover .sdg-number {
+  color: #34d399;
+}
+
+.sdg-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.sdg-button:hover .sdg-name {
+  color: white;
+}
+
+.sdg-description {
+  font-size: 0.95rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-top: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.sdg-button:hover .sdg-description {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Hover effects */
+.sdg-button:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(44, 85, 48, 0.25), 
+              0 10px 20px rgba(0, 0, 0, 0.1);
+  border-color: #2c5530;
+}
+
+.sdg-button:active {
+  transform: translateY(-4px);
+}
+
+/* Loading state */
+.sdg-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 1.5rem;
+}
+
+.sdg-loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #2c5530;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sdg-loading-text {
+  font-size: 1.2rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Error state */
+.sdg-error {
+  text-align: center;
+  padding: 3rem;
+  background: #fee2e2;
+  border: 2px solid #fecaca;
+  border-radius: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.sdg-error-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.sdg-error-text {
+  font-size: 1.2rem;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .sdg-buttons {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sdg-selection-container {
+    padding: 3rem 1.5rem;
+  }
+
+  .sdg-selection-header {
+    margin-bottom: 3rem;
+  }
+
+  .sdg-selection-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .sdg-selection-header p {
+    font-size: 1.1rem;
+  }
+
+  .sdg-buttons {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .sdg-button {
+    padding: 2rem 1.5rem;
+    min-height: 180px;
+  }
+
+  .sdg-icon {
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .sdg-name {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sdg-selection-container {
+    padding: 2rem 1rem;
+  }
+
+  .sdg-selection-header h1 {
+    font-size: 2rem;
+  }
+
+  .sdg-selection-header p {
+    font-size: 1rem;
+  }
+
+  .sdg-buttons {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .sdg-button {
+    padding: 1.75rem 1.25rem;
+    min-height: 160px;
+  }
+
+  .sdg-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .sdg-number {
+    font-size: 0.9rem;
+  }
+
+  .sdg-name {
+    font-size: 1rem;
+  }
+
+  .sdg-description {
+    font-size: 0.875rem;
+  }
+}
+
+/* Accessibility */
+.sdg-button:focus {
+  outline: 3px solid #34d399;
+  outline-offset: 3px;
+}
+
+.sdg-button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Print styles */
+@media print {
+  .sdg-selection-container::before,
+  .sdg-selection-container::after {
+    display: none;
+  }
+
+  .sdg-button {
+    break-inside: avoid;
+  }
+}

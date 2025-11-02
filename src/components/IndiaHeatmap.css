@@ -1,0 +1,212 @@
+/* India Heatmap Styles */
+.india-heatmap-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: white;
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f0f0f0;
+  position: relative;
+  z-index: 1;
+}
+
+.heatmap-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2c5530;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.map-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.map-wrapper svg {
+  width: 100%;
+  height: auto;
+  max-width: 1000px; /* Changed from 600px to 1000px */
+  position: relative;
+  z-index: 1;
+}
+
+.legend-container {
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.legend-labels {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 300px;
+  margin-top: 0.5rem;
+}
+
+.legend-label {
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 500;
+}
+
+/* Compact version for landing page hero */
+.india-heatmap-container.compact {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.india-heatmap-container.compact .heatmap-title {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.india-heatmap-container.compact .map-wrapper svg {
+  max-width: 400px;
+}
+
+.india-heatmap-container.compact .legend-container {
+  max-width: 200px;
+}
+
+.india-heatmap-container.compact .legend-labels {
+  width: 200px;
+}
+
+/* Custom tooltip styles */
+[data-tooltip-id] {
+  z-index: 1000;
+}
+
+.react-tooltip {
+  background: #333 !important;
+  color: white !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  z-index: 9999 !important;
+  position: fixed !important;
+}
+
+.react-tooltip::after {
+  border-color: #333 !important;
+}
+
+/* Legacy tooltip styles for older versions */
+.__react_component_tooltip {
+  background: #333 !important;
+  color: white !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  z-index: 9999 !important;
+  position: fixed !important;
+}
+
+.__react_component_tooltip.type-dark.place-top:after {
+  border-top-color: #333 !important;
+}
+
+.__react_component_tooltip.type-dark.place-bottom:after {
+  border-bottom-color: #333 !important;
+}
+
+.__react_component_tooltip.type-dark.place-left:after {
+  border-left-color: #333 !important;
+}
+
+.__react_component_tooltip.type-dark.place-right:after {
+  border-right-color: #333 !important;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+  .india-heatmap-container {
+    padding: 1rem;
+  }
+
+  .heatmap-title {
+    font-size: 1.1rem;
+  }
+
+  .map-wrapper svg {
+    max-width: 100%;
+  }
+
+  .legend-container {
+    max-width: 250px;
+  }
+
+  .legend-labels {
+    width: 200px;
+  }
+
+  .legend-label {
+    font-size: 0.75rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .india-heatmap-container {
+    padding: 0.75rem;
+  }
+
+  .heatmap-title {
+    font-size: 1rem;
+  }
+
+  .legend-container {
+    max-width: 200px;
+  }
+
+  .legend-labels {
+    width: 180px;
+  }
+
+  .legend-label {
+    font-size: 0.7rem;
+  }
+}
+
+/* Animation for map load */
+.map-wrapper svg {
+  opacity: 0;
+  animation: fadeInMap 1s ease-out forwards;
+}
+
+@keyframes fadeInMap {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Geography hover effects */
+.rsm-geography {
+  transition: fill 0.3s ease;
+}
+
+.rsm-geography:hover {
+  filter: brightness(0.9);
+}
